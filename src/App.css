@@ -1,38 +1,96 @@
-.App {
+/* App.css */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f8f9fa;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.app { max-width: 600px; margin: 0 auto; }
+
+.faq-container {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.faq-header {
+  background: linear-gradient(135deg, #D4AF37, #F1C40F);
+  padding: 25px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.faq-header h1 {
   color: white;
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-.App-link {
-  color: #61dafb;
+.faq-list { padding: 30px; }
+
+.faq-item {
+  margin-bottom: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  background: #fafbfc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.faq-question:hover { background: #f1f3f5; }
+
+.question-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.icon {
+  font-size: 24px;
+  font-weight: 300;
+  color: #D4AF37;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.icon.plus { font-size: 20px; }
+
+.icon.minus {
+  font-size: 28px;
+  transform: scale(1.1);
+}
+
+.faq-question:hover .icon { color: #B8860B; }
+
+.faq-answer {
+  background: #f8f9fa;
+  padding: 20px 25px;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 200px; }
+}
+
+@media (max-width: 480px) {
+  .faq-list { padding: 20px; }
+  .faq-question { padding: 18px 20px; }
+  .faq-answer { padding: 18px 20px; }
 }
